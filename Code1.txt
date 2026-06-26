@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Kaufentscheidungs-Zerstörer</title>
+<style>
+body { font-family: Arial; max-width: 700px; margin: 40px auto; }
+input { width: 100%; padding: 8px; margin: 8px 0; }
+button { padding: 10px; }
+.box { margin-top: 20px; padding: 15px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+<h2>Kaufentscheidungs-Zerstörer</h2>
+
+<label>Produkt</label>
+<input id="product" placeholder="z.B. iPhone 15">
+
+<label>Preis (€)</label>
+<input id="price" type="number" placeholder="1200">
+
+<label>Dein Netto-Monatsgehalt (€)</label>
+<input id="income" type="number" placeholder="2500">
+
+<button onclick="calc()">Analysieren</button>
+
+<div class="box" id="result"></div>
+
+<script>
+function calc() {
+    let product = document.getElementById("product").value;
+    let price = +document.getElementById("price").value;
+    let income = +document.getElementById("income").value;
+
+    let hourlyWage = income / 160; // grobe Arbeitsstunden pro Monat
+    let hours = price / hourlyWage;
+
+    let category = price > income ? "Luxus / große Ausgabe" : "normale Ausgabe";
+
+    let regret;
+    if (price > income) regret = "hoch";
+    else if (price > income * 0.3) regret = "mittel";
+    else regret = "niedrig";
+
+    let decision;
+    if (hours > 40) decision = "Warten. Das ist viel Lebenszeit.";
+    else if (hours > 15) decision = "Überlegen. Emotionaler Kauf wahrscheinlich.";
+    else decision = "Kannst du kaufen, wenn du es wirklich willst.";
+
+    document.getElementById("result").innerHTML =
+        "<b>Produkt:</b> " + product + "<br>" +
+        "<b>Arbeitszeit dafür:</b> ca. " + Math.round(hours) + " Stunden<br>" +
+        "<b>Kategorie:</b> " + category + "<br>" +
+        "<b>Reue-Risiko:</b> " + regret + "<br><br>" +
+        "<b>Fazit:</b> " + decision;
+}
+</script>
+
+</body>
+</html>
